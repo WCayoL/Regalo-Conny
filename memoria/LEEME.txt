@@ -1,0 +1,6 @@
+﻿Imágenes reales para el memorice de Isla Aloha.
+Pon aquí una imagen por ficha con EXACTAMENTE estos nombres (.jpg, .png o .webp, idealmente cuadradas):
+stitch, leroy, angel, reuben, sparky, lilo, nani, mertle, jumba, pleakley, gantu,
+scrump, pudge, ukulele, cake, surf, p626, p624, p625, p221, p629
+(p626 = cápsula del experimento 626, etc.)
+Las que falten se muestran con el ícono dibujado.

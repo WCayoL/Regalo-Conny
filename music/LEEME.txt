@@ -1,0 +1,18 @@
+MÚSICA PROPIA (opcional)
+========================
+El juego trae música original sintetizada para cada mundo. Si quieres usar
+tus propias canciones, copia aquí archivos MP3 con estos nombres exactos y
+el juego los usará automáticamente (en bucle) en lugar de la música sintetizada:
+
+  room.mp3       -> Prólogo (habitación)
+  nexus.mp3      -> NEXUS
+  tropical.mp3   -> ISLA ALOHA
+  barrio.mp3     -> EL BARRIO
+  ninja.mp3      -> LA ALDEA OCULTA
+  spidey.mp3     -> LA GRAN CIUDAD
+  collapse.mp3   -> El colapso / desafío final
+  garden.mp3     -> Parque Japonés (final)
+  minigame.mp3   -> Minijuegos (solo donde el mundo no tiene tema propio)
+
+Ojo: si publicas el juego en GitHub Pages, los archivos quedan públicos;
+usa música que tengas derecho a compartir.

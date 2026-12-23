@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0820" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>MULTIVERSE: The Last Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Caveat:wght@500;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/index-BUsOmhGr.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-qRGst6EE.css">
+</head>
+<body>
+  <div id="app"></div>
+
+  <!-- CARGA -->
+  <div id="loading" class="screen">
+    <div class="logo small"><span>MULTIVERSE</span><em>THE LAST PORTAL</em></div>
+    <div class="lbar"><i id="lfill"></i></div>
+    <p id="ltext">Abriendo el multiverso...</p>
+  </div>
+
+  <!-- MENÚ -->
+  <div id="menu" class="screen hidden">
+    <canvas id="mStars"></canvas><div class="mscan"></div><div class="mvig"></div>
+    <div class="mtag">📡 transmisión recibida · agente: CONNY · compañero: ROCKY 🐾</div>
+    <div class="mwrap">
+      <div class="mstage" id="mStage">
+        <div class="mportal"><i></i><i></i><i></i></div>
+        <img class="msil conny" src="conny.webp" alt="" draggable="false" />
+        <img class="msil rocky" src="rocky.webp" alt="" draggable="false" />
+        <div class="mbubble" id="mBubble"></div>
+      </div>
+      <div class="mside">
+        <div class="logo mglitch"><span>MULTIVERSE</span><em>THE LAST PORTAL</em></div>
+        <p class="mlead" id="mLead"></p>
+        <div class="mbtns">
+          <button id="bNew" class="btn">🌀 NUEVA PARTIDA</button>
+          <button id="bCont" class="btn">▶ CONTINUAR</button>
+          <button id="bOpt" class="btn ghost">⚙ OPCIONES</button>
+        </div>
+        <div class="mfiles" id="mFiles"></div>
+      </div>
+    </div>
+    <p class="mhint">Un regalo de cumpleaños para Conny 💜</p>
+  </div>
+
+  <!-- OPCIONES -->
+  <div id="options" class="screen panel hidden">
+    <div class="card">
+      <h2>OPCIONES</h2>
+      <label>Música <input type="range" id="oMusic" min="0" max="1" step="0.05" /></label>
+      <label>Efectos <input type="range" id="oSfx" min="0" max="1" step="0.05" /></label>
+      <label>Sensibilidad cámara <input type="range" id="oSens" min="0.3" max="2" step="0.1" /></label>
+      <label>Cámara automática (sigue a Conny) <input type="checkbox" id="oAuto" /></label>
+      <label>Calidad gráfica
+        <select id="oQual"><option value="high">Alta</option><option value="low">Rendimiento</option></select>
+      </label>
+      <div class="row">
+        <button id="oReset" class="btn danger small">REINICIAR PROGRESO</button>
+        <button id="oBack" class="btn small">VOLVER</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAUSA -->
+  <div id="pause" class="screen panel hidden">
+    <div class="card">
+      <h2>PAUSA</h2>
+      <button id="pResume" class="btn">CONTINUAR</button>
+      <button id="pOpt" class="btn ghost">OPCIONES</button>
+      <button id="pMenu" class="btn ghost">MENÚ PRINCIPAL</button>
+      <div class="ctrls">
+        <b>PC:</b> WASD mover · Mouse (arrastrar) cámara · Shift correr · Espacio saltar · E interactuar · Esc pausa<br/>
+        <b>Móvil:</b> joystick izquierdo · arrastra a la derecha para girar cámara · botones de acción
+      </div>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="objective"><small>OBJETIVO</small><span></span><div id="refs"></div></div>
+    <div id="frags"></div>
+    <button id="hPause" class="hbtn" aria-label="Pausa">❚❚</button>
+    <button id="hMap" class="hbtn" aria-label="Mapa">🗺️</button>
+    <canvas id="minimap" width="300" height="300"></canvas>
+    <div id="prompt" class="hidden"><kbd>E</kbd><span></span></div>
+    <div id="help" class="hidden"></div>
+  </div>
+
+  <!-- MAPA -->
+  <div id="map" class="hidden">
+    <div class="mapcard">
+      <div class="maphead"><b id="mapTitle">MAPA</b><span>M / Esc para cerrar</span></div>
+      <canvas id="mapCanvas" width="720" height="720"></canvas>
+      <div class="maplegend"><i style="background:#c084fc"></i>Conny <i style="background:#fbbf24"></i>Algo que hacer <i style="background:#fff"></i>Personaje <i style="background:#fb923c"></i>Zona de pistas <i style="background:#a78bfa"></i>Portal</div>
+    </div>
+  </div>
+
+  <!-- DIÁLOGO -->
+  <div id="dialog" class="hidden">
+    <div class="dport"><canvas width="128" height="128"></canvas></div>
+    <div class="dbody">
+      <div class="dname"></div>
+      <div class="dtext"></div>
+      <div class="dchoices"></div>
+      <div class="dnext">▼</div>
+    </div>
+  </div>
+
+  <div id="banner" class="hidden"><small></small><h1></h1><p></p></div>
+  <div id="toast"></div>
+  <div id="mg" class="hidden"></div>
+  <div id="ending" class="hidden"></div>
+  <div id="fade"></div>
+
+  <!-- CONTROLES TÁCTILES -->
+  <div id="touch" class="hidden">
+    <div id="joy"><div id="knob"></div></div>
+    <div id="tbtns">
+      <button id="tRun" class="tb">🏃</button>
+      <button id="tWeb" class="tb hidden">🕸️</button>
+      <button id="tJump" class="tb">⤒</button>
+      <button id="tAct" class="tb big">E</button>
+    </div>
+  </div>
+
+</body>
+</html>
